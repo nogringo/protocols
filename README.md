@@ -9,6 +9,7 @@ Links between specs are `nostr:naddr` addresses of `kind:30817` spec events. The
 | Spec | Change from upstream |
 | --- | --- |
 | [NIP-07](nip-07.md) | `pubkey` and `current_user` select the user key; machine-readable error prefixes |
+| [NIP-24](nip-24.md) | `languages` field in kind 0, from the open draft [#2159](https://github.com/nostr-protocol/nips/pull/2159) |
 | [NIP-37](nip-37.md) | Private Storage relays serve events only to the user who uploaded them |
 | [NIP-42](nip-42.md) | `auth-required` vs `restricted` when several pubkeys are authenticated |
 | [NIP-46](nip-46.md) | Machine-readable error prefixes |
