@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="800" viewBox="0 0 1600 800">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="50%" r="85%">
+      <stop offset="0" stop-color="#2a1f3d"/>
+      <stop offset="1" stop-color="#0d0a13"/>
+    </radialGradient>
+    <g id="key" fill="none" stroke-linecap="round" stroke-width="22">
+      <circle cx="80" cy="80" r="56"/>
+      <line x1="136" y1="80" x2="380" y2="80"/>
+      <line x1="300" y1="80" x2="300" y2="128"/>
+      <line x1="350" y1="80" x2="350" y2="116"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="800" fill="url(#bg)"/>
+  <g transform="translate(0 -35)">
+
+  <g fill="none" stroke="#5b4a78" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round">
+    <path d="M858 400 L 906 400"/>
+    <path d="M934 392 C 990 360, 1010 250, 1078 250"/>
+    <path d="M940 400 L 1078 400"/>
+    <path d="M934 408 C 990 440, 1010 550, 1078 550"/>
+  </g>
+  <circle cx="922" cy="400" r="7" fill="#5b4a78"/>
+
+  <use xlink:href="#key" transform="translate(200 272) scale(1.6)" stroke="#f4f0fa"/>
+
+  <use xlink:href="#key" transform="translate(1100 194) scale(0.7)" stroke="#c9a5f5"/>
+  <use xlink:href="#key" transform="translate(1100 344) scale(0.7)" stroke="#a46cf0"/>
+  <use xlink:href="#key" transform="translate(1100 494) scale(0.7)" stroke="#8e30eb"/>
+
+  <g fill="#f4f0fa">
+    <circle cx="328" cy="372" r="20"/>
+    <path d="M290 440 C 290 412, 308 400, 328 400 C 348 400, 366 412, 366 440 Z"/>
+  </g>
+
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#c9a5f5" transform="translate(1156 250) scale(1.25) translate(-1156 -250)">
+      <rect x="1141" y="240" width="30" height="21" rx="3"/>
+      <polyline points="1143,243 1156,253 1169,243"/>
+    </g>
+    <path stroke="#a46cf0" transform="translate(1156 400) scale(1.25) translate(-1156 -400)" d="M1146 386 h20 v28 l-10 -8 l-10 8 Z"/>
+    <g stroke="#8e30eb" transform="translate(1156 550) scale(1.25) translate(-1156 -550)">
+      <rect x="1144" y="535" width="24" height="30" rx="3"/>
+      <line x1="1150" y1="544" x2="1162" y2="544"/>
+      <line x1="1150" y1="550" x2="1162" y2="550"/>
+      <line x1="1150" y1="556" x2="1158" y2="556"/>
+    </g>
+  </g>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="8" text-anchor="middle">
+    <text x="527" y="668" fill="#d9d2e6">IDENTITY</text>
+    <text x="1245" y="668" fill="#a46cf0">DATA</text>
+  </g>
+  </g>
+</svg>

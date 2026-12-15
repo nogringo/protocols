@@ -1,0 +1,6 @@
+{
+  "title": "Separation of Identity and Data",
+  "summary": "On Nostr, the key that signs your profile also signs every private setting, label and notification marker you store. This article sketches a direction where the identity signs only what others read, and separate data keys handle everything you write for yourself.",
+  "image": "cover.png",
+  "topics": ["nostr", "security", "privacy", "keys", "signers", "protocol"]
+}
