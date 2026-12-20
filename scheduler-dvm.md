@@ -29,7 +29,7 @@ Publishing a Nostr event at a future time requires an always-online server. This
 
 ## 1. Creating a Schedule
 
-The client publishes a `kind:5905` job request:
+The client publishes a `kind:5905` job request to the DVM's NIP-65 `read` relays:
 
 ```json
 {
@@ -50,7 +50,7 @@ The client publishes a `kind:5905` job request:
   "job_id": "<64 random hex chars>",
   "schedule_at": 1748000000,
   "signed_event": { "<full signed Nostr event>" },
-  "relays": ["wss://relay.damus.io", "wss://nos.lol"]
+  "relays": ["wss://relay.damus.io", "wss://relay.primal.net"]
 }
 ```
 
@@ -63,7 +63,7 @@ The client publishes a `kind:5905` job request:
 
 ## 2. Cancelling a Schedule
 
-The client publishes a standard NIP-09 delete event tagging the `kind:5905` to cancel:
+The client publishes to the same relays a standard NIP-09 delete event tagging the `kind:5905` to cancel:
 
 ```json
 {
@@ -95,7 +95,7 @@ The client decrypts each event's `content` locally to reconstruct the list of sc
 
 ## 4. Job Feedback (DVM -> Client)
 
-The DVM sends status updates using `kind:7000` with no `p` tag to avoid linking the feedback to the client's pubkey. The `r` tag carries the `job_id`, which only the client and the DVM know, so it acts as a private index for the client to find its own feedback.
+The DVM sends status updates using `kind:7000` with no `p` tag to avoid linking the feedback to the client's pubkey. The `r` tag carries the `job_id`, which only the client and the DVM know, so it acts as a private index for the client to find its own feedback. The DVM publishes feedback to its NIP-65 `write` relays and to the relay where it received the request.
 
 ```json
 {
@@ -125,9 +125,11 @@ The DVM sends status updates using `kind:7000` with no `p` tag to avoid linking 
 | `cancelled` | The job was cancelled via `kind:5` |
 | `error` | The job request was invalid |
 
+The DVM MUST send `scheduled` for every accepted job. Clients MUST NOT treat a relay's `OK` as proof that the job is scheduled.
+
 ## 5. DVM Discoverability (NIP-89)
 
-Scheduler DVMs SHOULD announce themselves using NIP-89:
+Scheduler DVMs MUST publish a NIP-65 relay list (`kind:10002`) and SHOULD announce themselves using NIP-89:
 
 ```json
 {
