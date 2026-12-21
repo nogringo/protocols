@@ -137,8 +137,25 @@ Scheduler DVMs MUST publish a NIP-65 relay list (`kind:10002`) and SHOULD announ
   "pubkey": "<dvm_pubkey>",
   "content": "{\"name\": \"My Scheduler DVM\", \"about\": \"Schedule any Nostr event.\"}",
   "tags": [
+    ["d", "<random-id>"],
     ["k", "5905"],
     ["t", "scheduler"]
   ]
 }
 ```
+
+## 6. User's DVM List
+
+Users list their scheduler DVMs once for all their clients, in a [generic list](nostr:naddr1qqxkwetwv4exjcedd35hxarnqgsty2cxkpgl653jje4fx39xxnv4ds7uxwnltmxu4k0dz8wugys20usrqsqqq7rp30u3yf) named `scheduler-dvms`:
+
+```json
+{
+  "kind": 36205,
+  "tags": [["d", "scheduler-dvms"]],
+  "content": "<nip-44 encrypted tags>"
+}
+```
+
+Each DVM is a `["p", "<dvm_pubkey>", "<relay-url>"]` tag, where the relay serves the DVM's `kind:10002`. These tags go in the encrypted `content`, since only the user reads this list.
+
+A client sends each job to every DVM of the list: one `kind:5905` per DVM, all with the same `job_id`.
