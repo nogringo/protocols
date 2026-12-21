@@ -13,7 +13,7 @@ Remove gatekeepers from email. Use Nostr as transport instead of SMTP between us
   "kind": 1301,
   "pubkey": "<sender_pubkey>",
   "tags": [
-    ["email-id", "<event_id>"]
+    ["email-id", "<unique_id>"]
   ],
   "content": "<rfc_2822_email>"
 }
@@ -53,7 +53,7 @@ The `email-id` tag contains a unique random identifier for the email. This tag i
 {
   "kind": 1301,
   "tags": [
-    ["email-id", "a3b4c5d6e7f89012ghij3456klmn78op90qr"]  // Custom hex format
+    ["email-id", "a3b4c5d6e7f89012ghij3456klmn78op90qr"]  // Custom format
   ]
 }
 ```

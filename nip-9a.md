@@ -4,7 +4,7 @@ NIP-9a
 Nostr Relay Push
 ----------------
 
-`draft` `optional`
+`optional`
 
 This NIP defines a way for users to ask relays to push events to other servers.
 

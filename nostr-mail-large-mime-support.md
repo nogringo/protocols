@@ -2,22 +2,22 @@
 
 ## Overview
 
-This specification defines how to handle large emails (MIME > 65KB) by storing encrypted MIME messages on Blossom servers. Small emails remain stored inline in the kind 1301 event content.
+This specification defines how to handle large emails (MIME ≥ 32KB) by storing encrypted MIME messages on Blossom servers. Small emails remain stored inline in the kind 1301 event content.
 
 ## Motivation
 
-NIP-44 encryption has a hard limit of **65535 bytes** for plaintext messages.
+NIP-44 implementations without the extended length format reject plaintexts over **65535 bytes**. A kind 1301 event is encrypted twice, into the seal then the gift wrap, so it cannot exceed **40960 bytes**.
 
 Traditional emails can easily exceed this limit. This spec provides a hybrid approach:
 
-- **Small emails (< 60KB)**: MIME stored inline in kind 1301 `content` field
-- **Large emails (≥ 60KB)**: MIME encrypted with AES-GCM and stored on Blossom, kind 1301 contains reference + decryption key
+- **Small emails (< 32KB)**: MIME stored inline in kind 1301 `content` field
+- **Large emails (≥ 32KB)**: MIME encrypted with AES-GCM and stored on Blossom, kind 1301 contains reference + decryption key
 
 This allows Nostr Mail to support emails of any size.
 
 ## Event Kind 1301: Email
 
-### Inline MIME (small emails < 65KB)
+### Inline MIME (small emails < 32KB)
 
 ```json
 {
@@ -34,7 +34,7 @@ This allows Nostr Mail to support emails of any size.
 }
 ```
 
-### Blossom MIME (large emails ≥ 65KB)
+### Blossom MIME (large emails ≥ 32KB)
 
 ```json
 {
