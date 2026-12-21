@@ -92,7 +92,7 @@ Every request has a `type` (the method name) and a payload. The payload is passe
 
 ## Using Intents
 
-The payload is the `nostrsigner:` URI data; all other params are intent extras. The result is returned via `registerForActivityResult` / `rememberLauncherForActivityResult`.
+The payload is the `nostrsigner:` URI data, sent as is, not percent-encoded. All other params are intent extras. The result is returned via `registerForActivityResult` / `rememberLauncherForActivityResult`.
 
 ```kotlin
 val intent = Intent(Intent.ACTION_VIEW, Uri.parse("nostrsigner:$payload")).apply {
@@ -139,12 +139,12 @@ intent.putExtra("results", listOf(Result(package = signerPackageName, result = s
 
 ## Using Content Resolver
 
-The _client_ queries `content://<package-name>.<TYPE>` (e.g. `SIGN_EVENT`, `NIP44_ENCRYPT`). The query's `selectionArgs` carry the payload and params in the order `[payload, pubkey, current_user]`:
+The _client_ queries `content://<package-name>.<TYPE>` (e.g. `SIGN_EVENT`, `NIP44_ENCRYPT`). The query's `projection` carries the payload and params in the order `[payload, pubkey, current_user]`:
 
 ```kotlin
 val result = context.contentResolver.query(
   Uri.parse("content://com.example.signer.SIGN_EVENT"),
-  listOf(eventJson, "", loggedInUserPubkey),
+  arrayOf(eventJson, "", loggedInUserPubkey),
   null, null, null,
 )
 ```
