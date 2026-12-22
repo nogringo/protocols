@@ -39,10 +39,11 @@ When updating either settings event, a client MUST keep the fields of `content` 
 For a recipient given as an email address `name@domain`:
 
 1. Resolve it through NIP-05. If it does not resolve to a pubkey, deliver over SMTP.
-2. Fetch the pubkey's public settings from its NIP-65 write relays.
-3. If `prefer_nostr` is `true`, deliver over Nostr. Otherwise, deliver over SMTP.
+2. If `domain` has no MX record, or a null MX (RFC 7505), deliver over Nostr. If the MX lookup fails, continue.
+3. Fetch the pubkey's public settings from its NIP-65 write relays.
+4. If `prefer_nostr` is `true`, deliver over Nostr. Otherwise, deliver over SMTP.
 
-A failed lookup counts as `false`.
+A failed settings lookup counts as `false`.
 
 ## Private Settings
 
